@@ -3,7 +3,7 @@ import "./globals.css";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { TouchableWithoutFeedback, Keyboard, View } from "react-native";
-
+import { CopilotProvider } from "react-native-copilot";
 
 // const DismissKeyboard = ({ children }) => (
 //   <TouchableWithoutFeedback onPress={Keyboard.dismiss} >
@@ -18,6 +18,7 @@ export default function RootLayout() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <StatusBar style="dark"/>
+      
       
       <Stack
       screenOptions={{

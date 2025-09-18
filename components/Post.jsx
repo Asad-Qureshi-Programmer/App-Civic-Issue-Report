@@ -1,11 +1,11 @@
 import { View, Text, Image, Pressable } from 'react-native'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 
-const Post = () => {
+const Post = ({user, time, location, image, category, status, title, description, upvotes, downvotes, setUpvotes, setDownvotes}) => {
 
   const router = useRouter()
 
@@ -14,8 +14,17 @@ const Post = () => {
     down: false
   })
 
-  const [voteCount, setVoteCount] = useState({up:0, down:0})
+  const [voteCount, setVoteCount] = useState({
+    up:Number(upvotes) || 0, 
+    down: Number(downvotes) || 0
+  })
 
+  // useEffect(() => {
+  //   setUpvotes(voteCount.up)
+  //   setDownvotes(voteCount.down)
+  
+  // }, [voteCount])
+  
   
 
   return (
@@ -26,30 +35,33 @@ const Post = () => {
           <View className='bg-blue-200 p-2 rounded-full'>
           <FontAwesome5 name="user-alt" size={10} color="black" />
           </View>
-          <Text className='font-medium'>Asad Qureshi</Text>
+          <Text className='font-medium'>{user}</Text>
         </View>
         <View>
-          <Text className='text-lightgrey'>9/9/2025</Text>
+          <Text className='text-lightgrey'>{time}</Text>
         </View>
       </View>
-      <Text className='w-[65%] truncate text-sm text-lightgrey' numberOfLines={1} ellipsizeMode="tail" >Ghanta Ghar, Jabalpur, Madhya Pradesh</Text>
+      <Text className='w-[65%] truncate text-sm text-lightgrey' numberOfLines={1} ellipsizeMode="tail" >{location}</Text>
 
-      <Image source={require('../assets/Damaged-Roads.webp')} className='w-full h-60 rounded-3xl my-3' pointerEvents="none"  />
+      <Image source={
+        // require('../assets/Damaged-Roads.webp')
+        {'uri':image}
+        } className='w-full h-60 rounded-3xl my-3' pointerEvents="none"  />
 
     <View className='flex flex-row items-center justify-between mb-3'>
       <View className='bg-dark px-3 py-1 rounded-full self-start'>
-        <Text className='text-white text-sm'>Potholes</Text>
+        <Text className='text-white text-sm'>{category}</Text>
       </View>
 
       <View className='flex flex-row items-center gap-2'>
         <View className='w-3 h-3  bg-blue-400 rounded-full' ></View>
-        <Text className='text-sm text-[#555555]'>Acknowledged</Text>
+        <Text className='text-sm text-[#555555]'>{status}</Text>
       </View>
     </View>
 
-      <Text className='text-2xl font-medium mb-0'>Potholes all over the road</Text>
+      <Text className='text-2xl font-medium mb-0'>{title}</Text>
 
-      <Text className='text-[#7a7a7a]'>Its almost a year and potholes on this road keep increasing, please take immediate action.</Text>
+      <Text className='text-[#7a7a7a]'>{description}</Text>
 
       <View className='flex flex-row items-center gap-3 mt-7'>
         <View className='flex flex-row self-start gap-2 bg-blue-100 px-3 h-8 rounded-full items-center justify-center'>

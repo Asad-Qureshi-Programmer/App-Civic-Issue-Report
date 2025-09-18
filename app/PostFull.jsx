@@ -12,8 +12,10 @@ import Navbar from "../components/Navbar";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { KeyboardAvoidingView } from "react-native";
+import { useLocalSearchParams } from "expo-router";
 
 const PostFull = () => {
+  const postdata = useLocalSearchParams()
   const [input, setInput] = useState("");
   const [commentUser, setCommentUser] = useState("");
   const [comments, setComments] = useState([]);
@@ -42,7 +44,18 @@ const PostFull = () => {
           contentContainerStyle={{ flexGrow: 1, paddingBottom: 10 }}
           keyboardShouldPersistTaps="handled"
         >
-          <Post/>
+          <Post 
+      user={postdata.user} 
+      time={postdata.time}
+      location={postdata.location}
+      image={postdata.image}
+      category={postdata.category}
+      status={postdata.status}
+      title={postdata.title}
+      description={postdata.description}
+      upvotes={postdata.upvotes}
+      downvotes={postdata.downvotes}
+      />
 
           <View className="px-7 py-5 flex gap-6 border-t border-y-bordergrey">
             {comments.length>0? comments.map((comment) => (

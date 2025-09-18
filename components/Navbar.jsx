@@ -1,11 +1,29 @@
 import { View, Text, Image } from 'react-native'
-import React from 'react'
+import React, {useState, useEffect} from 'react'
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import Entypo from '@expo/vector-icons/Entypo';
 import { colors } from '../constants/colors';
-
+import * as Location from "expo-location";
 
 const Navbar = () => {
+ const [currentLocation, setCurrentLocation] = useState(null);
+  useEffect(() => {
+      const getLocation = async () => {
+        // Request permission
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== "granted") {
+          console.log("Permission to access location denied");
+          return;
+        }
+  
+        // Get current location
+        const location = await Location.getCurrentPositionAsync({});
+        setCurrentLocation(location.coords); // { latitude, longitude, ... }
+        console.log("Current location:", location.coords);
+      };
+  
+      getLocation();
+    }, []);
   
   return (
     <>
